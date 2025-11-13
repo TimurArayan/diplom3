@@ -1,0 +1,211 @@
+\documentclass[12pt,a4paper]{article}
+
+% --- Язык и кодировка ---
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+
+% --- Поля и оформление ---
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% --- Математические пакеты ---
+\usepackage{amsmath, amssymb, amsfonts, amsthm, mathtools}
+
+% --- Символы и нотации ---
+\usepackage{physics}    % \dv, \pdv, \abs, \norm и т.п.
+\usepackage{siunitx}    % для единиц измерения
+\sisetup{output-decimal-marker={,}}
+
+% --- Графика и таблицы ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+
+% --- Ссылки и оформление формул ---
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	citecolor=blue,
+	urlcolor=blue
+}
+\numberwithin{equation}{section}
+
+% --- Красивые заголовки и шрифты ---
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection.}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+
+
+
+
+\begin{document}
+	\section{Вывод граничных уравнений в методе характеристик}
+	
+	\subsection{1. Исходная система уравнений}
+	
+	Модель одномерного несжимаемого кровотока в упругом сосуде описывается системой
+	\begin{equation}
+		\begin{cases}
+			A_t + Q_x = 0, \\[4pt]
+			Q_t + \displaystyle\left(\frac{Q^2}{A}\right)_x + \frac{A}{\rho}p_x(A) = 0,
+		\end{cases}
+	\end{equation}
+	где $A(x,t)$ --- площадь поперечного сечения сосуда, $Q(x,t)$ --- объёмный расход крови,
+	$\rho$ --- плотность, $p(A)$ --- давление как функция площади.
+	
+	Введём осевую скорость $u = Q/A$. Тогда система принимает вид
+	\begin{equation}
+		\begin{cases}
+			A_t + u A_x + A u_x = 0, \\[4pt]
+			u_t + u u_x + \dfrac{1}{\rho}\dfrac{dp}{dA}A_x = 0.
+		\end{cases}
+		\label{eq:system_Au}
+	\end{equation}
+	
+	Эта система может быть записана в квазилинейной форме
+	\[
+	V_t + M(V)V_x = 0, \qquad V = \begin{pmatrix}A\\u\end{pmatrix}, \quad
+	M = \begin{pmatrix}
+		u & A\\[4pt]
+		\dfrac{1}{\rho}\dfrac{dp}{dA} & u
+	\end{pmatrix}.
+	\]
+	
+	\subsection{2. Характеристические скорости и волновая скорость}
+	
+	Собственные значения матрицы $M$ определяются из
+	\[
+	\det(M - \lambda I) = 0 \;\Rightarrow\; (u-\lambda)^2 - A\dfrac{1}{\rho}\dfrac{dp}{dA} = 0,
+	\]
+	откуда
+	\begin{equation}
+		\lambda_{1,2} = u \pm c(A),
+		\qquad
+		c(A) = \sqrt{\dfrac{A}{\rho}\dfrac{dp}{dA}}.
+	\end{equation}
+	
+	Для модели упругой стенки
+	\[
+	p(A) = P_{\text{ext}} + \beta(\sqrt{A}-\sqrt{A_0}),
+	\]
+	имеем
+	\[
+	\dfrac{dp}{dA} = \dfrac{\beta}{2\sqrt{A}},
+	\qquad
+	c(A) = \sqrt{\dfrac{\beta}{2\rho}\sqrt{A}}.
+	\]
+	
+	\subsection{3. Характеристические инварианты}
+	
+	Пусть левый собственный вектор $\ell^\top = (\alpha,\beta)$ соответствует $\lambda = u + c$.
+	Из условия $\ell^\top M = \lambda \ell^\top$ получаем систему
+	\[
+	\begin{cases}
+		\alpha u + \beta \dfrac{1}{\rho}\dfrac{dp}{dA} = \lambda \alpha,\\[4pt]
+		\alpha A + \beta u = \lambda \beta.
+	\end{cases}
+	\]
+	Из второго уравнения $\alpha = \dfrac{\lambda - u}{A}\beta = \dfrac{c}{A}\beta$.
+	Нормируя $\beta=1$, имеем
+	\[
+	dW_1 = \ell^\top dV = \frac{c}{A}dA + du.
+	\]
+	Интегрируем:
+	\[
+	W_1 = u + \int \frac{c(A)}{A}dA.
+	\]
+	Так как $c(A) = kA^{1/4}$, где $k=\sqrt{\beta/(2\rho)}$, то
+	\[
+	\int \frac{c(A)}{A}dA = 4kA^{1/4} = 4c(A),
+	\]
+	и, следовательно,
+	\begin{equation}
+		W_1 = u + 4c(A).
+	\end{equation}
+	Аналогично для $\lambda = u - c$ получаем
+	\begin{equation}
+		W_2 = u - 4c(A).
+	\end{equation}
+	
+	Эти величины $W_1$ и $W_2$ называются \textit{характеристическими инвариантами} и
+	остаются постоянными вдоль характеристик
+	\[
+	\dfrac{dx}{dt} = u + c \quad \text{и} \quad \dfrac{dx}{dt} = u - c.
+	\]
+	
+	\subsection{4. Информация на границах}
+	
+	Во внутренних точках сетки известны оба инварианта $W_1$ и $W_2$.
+	На границах — только один из них:
+	\begin{itemize}
+		\item на входе ($x=0$) известен $W_2^{\text{inside}} = u_{\text{int}} - 4c_{\text{int}}$,
+		\item на выходе ($x=L$) известен $W_1^{\text{inside}} = u_{\text{int}} + 4c_{\text{int}}$.
+	\end{itemize}
+	Для полного определения состояния на границе требуется дополнительное физическое условие.
+	
+	\subsection{5. Уравнение для входа при заданном давлении (Pressure inlet)}
+	
+	Если задано давление $P_{\text{in}}(t)$, то ищется $A_{\text{in}}$ из уравнения
+	\begin{equation}
+		f(A_{\text{in}}) = P(A_{\text{in}}) - P_{\text{in}}(t) = 0.
+	\end{equation}
+	После нахождения $A_{\text{in}}$ вычисляются
+	\[
+	u_{\text{in}} = W_2^{\text{inside}} + 4c(A_{\text{in}}),
+	\qquad
+	Q_{\text{in}} = A_{\text{in}}u_{\text{in}}.
+	\]
+	
+	\subsection{6. Уравнение для входа при заданном расходе (Flow inlet)}
+	
+	Если задан $Q_{\text{in}}(t)$, то совместимость вдоль характеристики, идущей внутрь, даёт
+	\[
+	u_{\text{in}} - 4c(A_{\text{in}}) = W_2^{\text{inside}}.
+	\]
+	Подставляя $u_{\text{in}} = Q_{\text{in}}/A_{\text{in}}$, получаем нелинейное уравнение:
+	\begin{equation}
+		f(A_{\text{in}}) = \frac{Q_{\text{in}}}{A_{\text{in}}} - 4c(A_{\text{in}}) - W_2^{\text{inside}} = 0.
+	\end{equation}
+	Далее
+	\[
+	u_{\text{in}} = \frac{Q_{\text{in}}}{A_{\text{in}}},
+	\qquad
+	P_{\text{in}} = P(A_{\text{in}}).
+	\]
+	
+	\subsection{7. Уравнение на выходе (модель Виндкесселя)}
+	
+	На выходе известен $W_1^{\text{inside}}$. 
+	Пусть заданы параметры $R_1, R_2, C$ трёхэлементной модели Виндкесселя и давление ёмкости $P_c$.
+	Тогда
+	\[
+	u_{\text{out}} = W_1^{\text{inside}} - 4c(A_{\text{out}}),
+	\quad
+	Q_{\text{out}} = A_{\text{out}}u_{\text{out}},
+	\quad
+	P_{\text{out}} = P(A_{\text{out}}),
+	\]
+	а граничное уравнение имеет вид
+	\begin{equation}
+		f(A_{\text{out}}) = P(A_{\text{out}}) - P_c - R_1A_{\text{out}}\big(W_1^{\text{inside}} - 4c(A_{\text{out}})\big) = 0.
+	\end{equation}
+	
+	\subsection{8. Решение уравнений на границах}
+	
+	Все три приведённых случая сводятся к решению нелинейного уравнения $f(A)=0$.
+	Для этого используется функция \texttt{fsolve} (SciPy), реализующая гибридный метод Ньютона–Пауэлла:
+	\begin{equation}
+		A_{k+1} = A_k - \frac{f(A_k)}{f'(A_k)}.
+	\end{equation}
+	Производная $f'(A)$ вычисляется численно, а начальное приближение берётся из предыдущего временного шага.
+	Итерации продолжаются до выполнения условий
+	\[
+	|f(A_k)| < \varepsilon, \quad |A_{k+1} - A_k| < \varepsilon, \qquad (\varepsilon \approx 10^{-8}).
+	\]
+	Благодаря хорошему начальному приближению сходимость достигается за 2–5 итераций.
+																												
+	
+\end{document}

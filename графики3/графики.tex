@@ -1,0 +1,80 @@
+\documentclass[a4paper,landscape,12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{amsmath}
+\geometry{margin=1.5cm}
+
+\begin{document}
+	
+	\subsection*{Рисунок 2 явная схема, метод характеристик nu=4e-3}
+	\begin{center}
+		\includegraphics[width=0.62\textwidth]{figure2_explicit.png}\\[0.7em]
+		\includegraphics[width=0.62\textwidth]{figure2_moc.png}
+	\end{center}
+	
+	\newpage
+	\subsection*{Рисунок 2 явная схема, метод характеристик nu=1.1e-2}
+	\begin{center}
+		\includegraphics[width=0.62\textwidth]{etalon_explicit.png}\\[0.7em]
+		\includegraphics[width=0.62\textwidth]{etalon_moc.png}
+	\end{center}
+	
+	\newpage
+	\subsection*{Рисунок 2 метод характеристик прочие показатели nu=4e-3}
+	\begin{center}
+		\includegraphics[width=1\textwidth]{figure2_all_moc.png}
+	\end{center}
+	
+	\newpage
+	\subsection*{Наблюдения}
+	\begin{center}
+		\includegraphics[width=0.7\textwidth]{Figure_1.png}
+	\end{center}
+	
+	
+	\newpage
+	\subsection*{случай 1 moc, явная схема  L=0.126}
+	\begin{center}
+		\includegraphics[width=0.45\textwidth]{real1_moc.png}
+		\hfill
+		\includegraphics[width=0.45\textwidth]{real1_explicit.png}
+	\end{center}
+	
+	\newpage
+	\subsection*{случай 1 moc, muscl L=0.126}
+	\begin{center}
+		\includegraphics[width=0.45\textwidth]{real1_moc.png}
+		\hfill
+		\includegraphics[width=0.45\textwidth]{real1_muscl.png}
+	\end{center}
+	
+	
+	\newpage
+	\subsection*{случай 1 moc  L=0.126, L=0.5}
+	\begin{center}
+		\includegraphics[width=0.45\textwidth]{real1_moc.png}
+		\hfill
+		\includegraphics[width=0.45\textwidth]{real1_moc_L_0.5.png}
+	\end{center}
+	
+	\newpage
+	\subsection*{случай 2 moc, muscl  L=0.126}
+	\begin{center}
+		\includegraphics[width=0.45\textwidth]{real2_moc.png}
+		\hfill
+		\includegraphics[width=0.45\textwidth]{real2_muscl.png}
+	\end{center}
+	
+	\newpage
+	\subsection*{случай 2 moc L=0.126, L=0.5}
+	\begin{center}
+		\includegraphics[width=0.45\textwidth]{real2_moc.png}
+		\hfill
+		\includegraphics[width=0.45\textwidth]{real2_moc_L_0.5.png}
+	\end{center}
+	
+	
+\end{document}
